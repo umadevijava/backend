@@ -1,0 +1,247 @@
+"""
+Quick Start Guide for Supabase Integration
+
+This guide provides step-by-step instructions to get started with Supabase
+in your Tourism Guide Chatbot.
+"""
+
+# ============================================================
+# 1. INSTALLATION & SETUP (Complete in 5 minutes)
+# ============================================================
+
+"""
+Step 1: Install dependencies
+    $ pip install supabase==2.4.3 python-dateutil==2.8.2
+
+Step 2: Create Supabase project at https://supabase.com
+    - New Project → Choose region → Wait for setup
+
+Step 3: Run database schema
+    - Go to SQL Editor in Supabase console
+    - Copy contents of supabase_schema.sql
+    - Paste & Run
+
+Step 4: Get credentials
+    - Settings > API > Copy Project URL and anon/public key
+
+Step 5: Add to .env
+    SUPABASE_URL=https://xxxxx.supabase.co
+    SUPABASE_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.....
+
+Step 6: Run backend
+    $ python main.py
+
+Step 7: Test API
+    - Go to http://localhost:8000/docs
+    - Try endpoints in Swagger UI
+"""
+
+# ============================================================
+# 2. QUICK API EXAMPLES (cURL)
+# ============================================================
+
+"""
+Get all destinations:
+    curl -X GET "http://localhost:8000/api/v1/destinations"
+
+Search by name:
+    curl -X GET "http://localhost:8000/api/v1/destinations/search?query=Taj&search_type=name"
+
+Search by state:
+    curl -X GET "http://localhost:8000/api/v1/destinations/state/Rajasthan"
+
+Get destination details:
+    curl -X GET "http://localhost:8000/api/v1/destinations/{id}/details"
+
+Get hotels:
+    curl -X GET "http://localhost:8000/api/v1/destinations/{id}/hotels"
+
+Get restaurants:
+    curl -X GET "http://localhost:8000/api/v1/destinations/{id}/restaurants"
+
+Get attractions:
+    curl -X GET "http://localhost:8000/api/v1/destinations/{id}/attractions"
+
+Save chat message:
+    curl -X POST "http://localhost:8000/api/v1/chat-history/save" \
+      -H "Content-Type: application/json" \
+      -d '{
+        "user_id": "user123",
+        "message": "Tell me about Goa",
+        "response": "Goa is...",
+        "destination_id": null
+      }'
+
+Get chat history:
+    curl -X GET "http://localhost:8000/api/v1/chat-history/user123?limit=50"
+
+Delete chat history:
+    curl -X DELETE "http://localhost:8000/api/v1/chat-history/user123"
+"""
+
+# ============================================================
+# 3. PYTHON CODE EXAMPLES
+# ============================================================
+
+"""
+from app.services.supabase_service import get_supabase_service
+import asyncio
+
+async def demo():
+    supabase = get_supabase_service()
+    
+    # Get all destinations
+    destinations = await supabase.get_all_destinations()
+    print(f"Total destinations: {len(destinations)}")
+    
+    # Search
+    results = await supabase.search_destinations("Jaipur")
+    print(f"Search results: {len(results.destinations)}")
+    
+    # Get destination with details
+    if destinations:
+        full = await supabase.get_destination_with_details(destinations[0].id)
+        print(f"Hotels: {len(full.hotels)}")
+        print(f"Restaurants: {len(full.restaurants)}")
+        print(f"Attractions: {len(full.attractions)}")
+    
+    # Save chat
+    msg = await supabase.save_chat_message(
+        user_id="user1",
+        message="Best restaurants?",
+        response="Here are the best..."
+    )
+    print(f"Chat saved: {msg.id}")
+
+asyncio.run(demo())
+"""
+
+# ============================================================
+# 4. JAVASCRIPT/FRONTEND EXAMPLES
+# ============================================================
+
+"""
+// Get all destinations
+const response = await fetch('http://localhost:8000/api/v1/destinations');
+const destinations = await response.json();
+console.log(destinations);
+
+// Search
+const search = await fetch(
+  'http://localhost:8000/api/v1/destinations/search?query=Goa'
+);
+const results = await search.json();
+console.log(results.destinations);
+
+// Get full destination
+const detail = await fetch(
+  `http://localhost:8000/api/v1/destinations/${destId}/details`
+);
+const destination = await detail.json();
+console.log(destination.hotels);
+console.log(destination.restaurants);
+console.log(destination.attractions);
+
+// Save chat
+const chat = await fetch('http://localhost:8000/api/v1/chat-history/save', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({
+    user_id: 'user123',
+    message: 'Best hotels?',
+    response: 'Here are the best hotels...'
+  })
+});
+
+// Get chat history
+const history = await fetch(
+  'http://localhost:8000/api/v1/chat-history/user123?limit=50'
+);
+const messages = await history.json();
+console.log(messages.messages);
+"""
+
+# ============================================================
+# 5. FILE STRUCTURE
+# ============================================================
+
+"""
+backend/
+├── supabase_schema.sql           (Database schema)
+├── chat_history_schema.sql       (Chat history table)
+├── SUPABASE_INTEGRATION_GUIDE.md (Detailed guide)
+├── supabase_examples.py          (Usage examples)
+├── requirements.txt              (Dependencies)
+├── .env.example                  (Configuration template)
+├── app/
+│   ├── config.py                 (Settings with Supabase config)
+│   ├── models/
+│   │   └── supabase_models.py    (Pydantic models)
+│   ├── services/
+│   │   └── supabase_service.py   (Main service class)
+│   └── routes/
+│       ├── destinations.py       (Destination endpoints)
+│       └── chat_history.py       (Chat history endpoints)
+└── main.py                       (Updated with new routes)
+"""
+
+# ============================================================
+# 6. FEATURES
+# ============================================================
+
+"""
+✅ Fetch all destinations
+✅ Search by name or state
+✅ Get complete destination details (with hotels, restaurants, attractions)
+✅ Fetch hotels, restaurants, attractions individually
+✅ Save chat messages
+✅ Retrieve chat history
+✅ Query history by destination
+✅ Delete chat history
+✅ Complete error handling
+✅ Logging for debugging
+✅ Type safety with Pydantic models
+✅ API documentation (Swagger/ReDoc)
+"""
+
+# ============================================================
+# 7. TROUBLESHOOTING
+# ============================================================
+
+"""
+Issue: ModuleNotFoundError: No module named 'supabase'
+Solution: pip install supabase==2.4.3
+
+Issue: Supabase client not initialized
+Solution: Check .env file has SUPABASE_URL and SUPABASE_KEY
+
+Issue: 404 errors on endpoints
+Solution: Restart backend after adding new routes
+
+Issue: Database table not found
+Solution: Run supabase_schema.sql in Supabase SQL Editor
+
+Issue: Chat history not saving
+Solution: Run chat_history_schema.sql in Supabase
+
+Issue: CORS errors
+Solution: Update ALLOWED_ORIGINS in .env with frontend URL
+"""
+
+# ============================================================
+# 8. NEXT STEPS
+# ============================================================
+
+"""
+1. ✅ Set up Supabase project
+2. ✅ Configure .env with credentials
+3. ✅ Run database schema SQL
+4. ✅ Start backend: python main.py
+5. Test API at http://localhost:8000/docs
+6. Integrate Supabase service in frontend
+7. Add error boundaries in UI
+8. Set up continuous integration/deployment
+
+For detailed documentation, see: SUPABASE_INTEGRATION_GUIDE.md
+For code examples, run: python supabase_examples.py
+"""

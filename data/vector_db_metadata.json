@@ -1,0 +1,11 @@
+{
+  "documents": {},
+  "statistics": {
+    "in_memory_embeddings": 0,
+    "documents_stored": 0,
+    "embedding_model_available": true,
+    "chromadb_available": false,
+    "database_path": "D:\\TOURISM_GUIDE_CHATBOT\\backend\\data\\vector_db"
+  },
+  "export_date": "2026-03-07T22:51:43.797092"
+}
